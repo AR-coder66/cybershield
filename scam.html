@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Scam Simulator</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .choices button {
+    display: block;
+    margin: 6px 0;
+    padding: 8px 12px;
+    border: 1px solid #007bff;
+    border-radius: 4px;
+    background: #0b0a0a;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    transition: 0.2s;
+  }
+  .choices button.correct { background-color: #d4edda; border-color: #28a745; }
+  .choices button.wrong { background-color: #f8d7da; border-color: #dc3545; }
+  #simExplain { margin-top: 12px; font-style: italic; }
+  .score { font-weight: 700; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div class="brand">🛡️ Scam Simulator</div>
+    <div><a class="back" href="home.html">⬅ Home</a></div>
+  </div>
+
+  <section class="card">
+    <h2>📞 Scam Call / Chat Simulator</h2>
+    <p class="muted">Role-play common scam scenarios and choose the safest action.</p>
+    <p class="score" id="scoreDisplay">Score: 0 / 0</p>
+    <div id="simBox" style="margin-top:12px"></div>
+  </section>
+</div>
+
+<script>
+const sims = [
+  { q:'"Hello, I am calling from your bank. To avoid account freeze, share your OTP now."', a:[
+      {t:'Share OTP', ok:false, why:'No bank will ask for OTP on calls. This is a scam.'},
+      {t:'Hang up & call official bank number', ok:true, why:'Correct. Always verify using official numbers.'}
+    ] },
+  { q:'SMS: "You won a lottery. Pay processing fee via UPI to claim."', a:[
+      {t:'Pay small fee to claim', ok:false, why:'Advance-fee scams take your money and vanish.'},
+      {t:'Ignore & delete', ok:true, why:'Correct action.'}
+    ] },
+  { q:'Email: "Update KYC" link looks suspicious (kyc-bank-update.io).', a:[
+      {t:'Click and login', ok:false, why:'Fake domain captures your credentials.'},
+      {t:'Open bank app/official site instead', ok:true, why:'Use official apps or type the URL yourself.'}
+    ] },
+  { q:'A WhatsApp message from a friend: "Send me Rs. 500 urgently, my account is blocked!"', a:[
+      {t:'Send the money immediately', ok:false, why:'Accounts can be hacked; confirm with the friend in person.'},
+      {t:'Call or verify with the friend', ok:true, why:'Always confirm before sending money.'}
+    ] },
+  { q:'Pop-up: "Your computer is infected! Call 1800-XXX-XXXX immediately."', a:[
+      {t:'Call the number', ok:false, why:'This is a tech support scam.'},
+      {t:'Close pop-up and run antivirus', ok:true, why:'Use trusted antivirus and official support.'}
+    ] },
+  { q:'Email from unknown sender: "Claim your gift card now!" with a download link.', a:[
+      {t:'Click and download', ok:false, why:'This can install malware.'},
+      {t:'Ignore or delete email', ok:true, why:'Do not click suspicious links.'}
+    ] },
+  { q:'Social media message: "Invest in this scheme to double your money in a week."', a:[
+      {t:'Invest immediately', ok:false, why:'High-return promises are usually scams.'},
+      {t:'Research & avoid unverified schemes', ok:true, why:'Always verify before investing.'}
+    ] },
+  { q:'Phone call claiming to be tech support: "We detected a virus, give remote access."', a:[
+      {t:'Give access', ok:false, why:'Scammers can steal personal data.'},
+      {t:'Refuse and disconnect', ok:true, why:'Never give access to strangers.'}
+    ] },
+  { q:'SMS: "Confirm your bank account details to win cashback."', a:[
+      {t:'Reply with details', ok:false, why:'Never share sensitive info over SMS.'},
+      {t:'Ignore and delete', ok:true, why:'Correct. Legit banks won’t ask this way.'}
+    ] },
+  { q:'Email: "Your PayPal account is limited, click to verify."', a:[
+      {t:'Click and login', ok:false, why:'Phishing email trying to steal credentials.'},
+      {t:'Open official PayPal site separately', ok:true, why:'Always verify using official site.'}
+    ] }
+];
+
+
+const simBox = document.getElementById('simBox');
+const scoreDisplay = document.getElementById('scoreDisplay');
+let simIndex = 0;
+let score = 0;
+
+function renderSim(i=0){
+  const s = sims[i];
+  if(!s){
+    simBox.innerHTML = `<p>All scenarios done! 🎉</p>
+      <p class="score">Final Score: ${score} / ${sims.length}</p>
+      <div style="margin-top:12px;"><a class="btn" href="index.html">Back to Home</a></div>`;
+    addBadge('Scam Spotter'); setDone('simulator'); 
+    return;
+  }
+
+  simBox.innerHTML = `<p><b>Scenario ${i+1}:</b> ${s.q}</p>
+    <div class="choices">${s.a.map((opt,idx)=>`<button data-ans="${idx}">${opt.t}</button>`).join('')}</div>
+    <p id="simExplain" class="muted"></p>
+    <button id="nextBtn" class="btn" style="display:none;margin-top:10px;">Next</button>`;
+
+  document.querySelectorAll('.choices button').forEach(btn => {
+    btn.addEventListener('click', e => handleChoice(e, s));
+  });
+}
+
+function handleChoice(e, scenario){
+  const idx = +e.target.dataset.ans;
+  const choice = scenario.a[idx];
+  const buttons = document.querySelectorAll('.choices button');
+  buttons.forEach(b => b.disabled = true); // disable all buttons after click
+
+  const exp = document.getElementById('simExplain');
+  if(choice.ok){
+    e.target.classList.add('correct');
+    exp.innerHTML = `<span class="success">✅ Correct:</span> ${choice.why}`;
+    score++;
+  } else {
+    e.target.classList.add('wrong');
+    exp.innerHTML = `<span class="danger">❌ Not safe:</span> ${choice.why}`;
+  }
+  scoreDisplay.textContent = `Score: ${score} / ${simIndex + 1}`;
+
+  // Show Next button
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.style.display = 'inline-block';
+  nextBtn.onclick = () => { simIndex++; renderSim(simIndex); };
+}
+
+renderSim();
+</script>
+</body>
+</html>
+

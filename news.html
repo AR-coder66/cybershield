@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>News Alerts</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .ticker { 
+      overflow: hidden; 
+      white-space: nowrap; 
+      background: #1b2127; 
+      border-radius:6px; 
+      padding:6px; 
+      border:1px solid #ccc; 
+    }
+    .ticker__track { 
+      display: inline-block; 
+      animation: scroll 20s linear infinite; 
+    }
+    .ticker__item { 
+      display: inline-block; 
+      margin-right:50px; 
+      font-size:14px; 
+    }
+    .dot { 
+      display:inline-block; 
+      width:6px; 
+      height:6px; 
+      background:#007bff; 
+      border-radius:50%; 
+      margin-right:6px; 
+    }
+    @keyframes scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .article-card {
+      margin-bottom: 10px;
+    }
+    .article-card h4 {
+      margin: 0 0 4px 0;
+    }
+    .article-card a {
+      text-decoration: none;
+      color: #007bff;
+    }
+    .article-card a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="brand">📰 Scam Alerts</div>
+      <div><a class="btn back" href="home.html">⬅ Home</a></div>
+    </div>
+
+    <section class="card">
+      <h2>Latest Scam Alerts</h2>
+
+      <!-- Scrolling ticker -->
+      <div class="ticker" style="margin-top:12px">
+        <div id="newsTrack" class="ticker__track"></div>
+      </div>
+
+      <!-- Detailed alert cards -->
+      <div id="newsList" style="margin-top:12px"></div>
+
+      <!-- Articles with links -->
+      <h3 style="margin-top:20px;">Recommended Articles</h3>
+      <div id="articlesList"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const sampleNews = [
+      'Beware of fake KYC update SMS asking for PAN/OTP',
+      'New UPI collect-request scam targets small vendors',
+      'WhatsApp parcel delivery fraud: do not pay customs fee',
+      'Phishing emails spoofing popular banks are on the rise',
+      'Fraudulent e-commerce sites selling fake electronics',
+      'Investment scams promising high returns via crypto'
+    ];
+
+    // Ticker scrolling
+    document.getElementById('newsTrack').innerHTML = sampleNews.concat(sampleNews)
+      .map(n => `<span class="ticker__item"><span class="dot"></span>${n}</span>`).join('');
+
+    // Create cards for each alert
+    const newsList = document.getElementById('newsList');
+    sampleNews.forEach((t,i) => {
+      const d = document.createElement('div');
+      d.className = 'card';
+      d.style.marginBottom = '10px';
+      d.innerHTML = `<h4>Alert ${i+1}</h4><p class="muted">${t}</p>`;
+      newsList.appendChild(d);
+    });
+
+    // Recommended articles with links
+    const articles = [
+      {
+        title: "How to Recognize UPI Scams",
+        url: "https://razorpay.com/blog/upi-frauds-types-tactics/"
+      },
+      {
+        title: "Common Phishing Tricks and How to Avoid Them",
+        url: "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams"
+      },
+      {
+        title: "Fake Job Alerts Online: Protect Yourself",
+        url: "https://www.indeed.com/career-advice/finding-a-job/job-scams"
+      },
+      {
+        title: "Cyber Fraud Statistics & Prevention Tips",
+        url: "https://cybercrime.gov.in/Webform/Crime_OnlineSafetyTips.aspx"
+      }
+    ];
+
+    const articlesList = document.getElementById('articlesList');
+    articles.forEach((a,i) => {
+      const d = document.createElement('div');
+      d.className = 'card article-card';
+      d.innerHTML = `<h4>Article ${i+1}</h4><p class="muted"><a href="${a.url}" target="_blank">${a.title}</a></p>`;
+      articlesList.appendChild(d);
+    });
+  </script>
+</body>
+</html>
+
+

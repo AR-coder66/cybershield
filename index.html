@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CyberShield – Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- LOGIN SECTION -->
+  <section id="loginSection" class="card">
+    <h1>Login</h1>
+    <p class="muted">Enter your credentials to continue.</p>
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <button class="btn" onclick="login()">Login</button>
+    <p id="loginError" class="danger" style="display:none;margin-top:8px;">Invalid credentials!</p>
+    <p class="muted" style="margin-top:10px">
+      Don't have an account? <a href="#" onclick="showRegister()">Register here</a>
+    </p>
+  </section>
+
+  <!-- REGISTER SECTION -->
+  <section id="registerSection" class="card" style="display:none;">
+    <h1>Register</h1>
+    <input type="text" id="regUsername" placeholder="Username">
+    <input type="password" id="regPassword" placeholder="Password">
+    <button class="btn" onclick="register()">Create Account</button>
+    <p id="regError" class="danger" style="display:none;margin-top:8px"></p>
+    <p class="muted" style="margin-top:10px">
+      Already have an account? <a href="#" onclick="showLogin()">Login here</a>
+    </p>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section id="menuSection" class="card" style="display:none;">
+    <h1>Welcome to CyberShield</h1>
+    <p class="muted">Choose an option to continue:</p>
+    <div class="grid cols2">
+      <button class="btn" onclick="showSection('homeSection')">Home</button>
+      <button class="btn" onclick="showSection('aboutSection')">About</button>
+    </div>
+    <button class="btn" style="margin-top:12px;" onclick="logout()">Logout</button>
+  </section>
+
+  <!-- HOME SECTION -->
+  <section id="homeSection" style="display:none;">
+    <section class="card">
+      <h1>Stay Smart. Stay Safe.</h1>
+      <p class="muted">Interactive tools to recognise, prevent and respond to cyber fraud — open a feature to begin.</p>
+
+      <div class="kpis">
+        <div class="kpi"><div class="small muted">Modules tried</div><div id="kpiModules" style="font-weight:800;font-size:18px">0/8</div></div>
+        <div class="kpi"><div class="small muted">Badges</div><div id="kpiBadges" style="font-weight:800;font-size:18px">0</div></div>
+        <div class="kpi"><div class="small muted">Level</div><div id="kpiLevel" style="font-weight:800;font-size:18px">Newbie</div></div>
+      </div>
+    </section>
+
+    <div style="height:18px"></div>
+
+    <div class="grid cols3">
+      <a class="card tile" href="welcome.html"><h3>🌸 Welcome Message</h3><p class="muted">Welcome to the cyber shield.</p></a>
+      <a class="card tile" href="scam.html"><h3>📞 Scam Simulator</h3><p class="muted">Practice common scams.</p></a>
+      <a class="card tile" href="password.html"><h3>🔑 Password Lab</h3><p class="muted">Test password strength.</p></a>
+      <a class="card tile" href="quiz.html"><h3>🔍 Phish or Legit</h3><p class="muted">Spot suspicious links.</p></a>
+      <a class="card tile" href="checklist.html"><h3>📋 Checklist Generator</h3><p class="muted">Custom safety checklist.</p></a>
+      <a class="card tile" href="map.html"><h3>🗺️ Scams across India Map</h3><p class="muted">View trends by state.</p></a>
+      <a class="card tile" href="help.html"><h3>🚨 Emergency Help</h3><p class="muted">Important helplines.</p></a>
+      <a class="card tile" href="news.html"><h3>📰 News Alerts</h3><p class="muted">Scam alerts & articles.</p></a>
+      <a class="card tile" href="badges.html"><h3>🏅 Badges Earned</h3><p class="muted">See earned badges and status.</p></a>
+    </div>
+
+    <button class="btn back" onclick="showSection('menuSection')" style="margin-top:12px;">Back to Menu</button>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="aboutSection" class="card" style="display:none;">
+    <h1>About CyberShield</h1>
+    <p class="muted">
+      <b>CyberShield</b> is a student-built initiative designed to help people recognize, prevent
+      and respond to cyber frauds through interactive tools.  
+    </p>
+
+    <!-- ABOUT ANISHA -->
+    <section id="about-anisha" class="card">
+      <div class="anisha-container">
+        <div class="anisha-image">
+          <img src="anisha.jpeg" alt="Anisha" />
+        </div>
+        <div class="anisha-content">
+          <h2>About CyberShield's Creator</h2>
+          <h1>Anisha Ravichandran</h1>
+          <p>
+            I am Anisha Ravichandran, a B.Tech student in Computer Science and Engineering at M. S. Ramaiah University of Applied Sciences.
+          <p>
+            Along with academics, I serve as the Director of Basic Education and Literacy at the Rotaract Club of Bangalore Warriors, where I actively contribute to community-driven initiatives focusing on education and leadership.
+          </p>
+          <p>
+            I have a strong interest in programming, problem-solving and real-world applications of technology. Currently, I am building my foundation in Python, web development and open-source learning.
+          </p>
+          <p>
+            Beyond academics, I am a trained Bharatanatyam dancer and also hold a Distinction in Keyboard initial grade exam from Trinity College London.
+          </p>
+          <p>
+            CyberShield is my first hackathon project, designed to help people stay aware of online fraud and digital safety. I created CyberShield as my very first hackathon project because I wanted to address a problem that affects everyone today. I built this website to create simple, interactive tools that educate.
+          </p>
+          <p>
+            Through this project, I combined my technical skills, creativity and interest in making a positive impact. For me, this project is not just about coding but also about empowering users while learning, experimenting and contributing something meaningful to society.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <button class="btn back" onclick="showSection('menuSection')">Back to Menu</button>
+  </section>
+
+</div>
+
+<script>
+  // Switch forms
+  function showRegister(){
+    document.getElementById('loginSection').style.display = 'none';
+    document.getElementById('registerSection').style.display = 'block';
+    document.getElementById('loginError').style.display = 'none';
+  }
+  function showLogin(){
+    document.getElementById('registerSection').style.display = 'none';
+    document.getElementById('loginSection').style.display = 'block';
+    document.getElementById('regError').style.display = 'none';
+  }
+
+  // Register
+  function register(){
+    const u = document.getElementById('regUsername').value.trim();
+    const p = document.getElementById('regPassword').value.trim();
+    if(!u || !p){
+      document.getElementById('regError').textContent = "Enter both username and password!";
+      document.getElementById('regError').style.display = 'block';
+      return;
+    }
+    let users = JSON.parse(localStorage.getItem('users') || '{}');
+    if(users[u]){
+      document.getElementById('regError').textContent = "Username already exists!";
+      document.getElementById('regError').style.display = 'block';
+      return;
+    }
+    users[u] = p;
+    localStorage.setItem('users', JSON.stringify(users));
+    alert('Account created! You can login now.');
+    showLogin();
+  }
+
+  // Login
+  function login(){
+    const u = document.getElementById('username').value.trim();
+    const p = document.getElementById('password').value.trim();
+    let users = JSON.parse(localStorage.getItem('users') || '{}');
+    if(users[u] && users[u] === p){
+      localStorage.setItem('loggedIn', u);
+      document.getElementById('loginSection').style.display = 'none';
+      document.getElementById('menuSection').style.display = 'block';
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+    }
+  }
+
+  // Logout
+  function logout(){
+    localStorage.removeItem('loggedIn');
+    showLogin();
+  }
+
+  // Section switching
+  function showSection(id){
+    const sections = ['loginSection','registerSection','menuSection','homeSection','aboutSection'];
+    sections.forEach(sid => document.getElementById(sid).style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+    if(id === 'homeSection') updateKPIs();
+  }
+
+  // Example KPIs
+  function computeKPIs() {
+    return {done: 0, badges: 0};
+  }
+
+  // Update KPI display
+  const k = computeKPIs();
+  document.getElementById('kpiModules').textContent = k.done + '/8';
+  document.getElementById('kpiBadges').textContent = k.badges;
+  const lvl = k.done < 4 ? 'Newbie' : (k.done < 7 ? 'Defender' : 'Cyber Warrior');
+  document.getElementById('kpiLevel').textContent = lvl;
+
+  // Go back to main menu (can redirect to index or login page)
+  function goBack(){
+    window.location.href = "index.html"; // or menu.html if separate
+  }
+
+  // Track modules & badges in localStorage
+  function computeKPIs() {
+    let data = JSON.parse(localStorage.getItem("progress")) || { done: 0, badges: 0 };
+    return data;
+  }
+
+  function updateKPIs(){
+    const k = computeKPIs();
+    document.getElementById('kpiModules').textContent = k.done + '/8';
+    document.getElementById('kpiBadges').textContent = k.badges;
+
+    const lvl = k.done < 4 ? 'Newbie' : (k.done < 7 ? 'Defender' : 'Cyber Warrior');
+    document.getElementById('kpiLevel').textContent = lvl;
+  }
+
+  // Call this whenever a module is opened
+  function markModuleDone(){
+    let data = JSON.parse(localStorage.getItem("progress")) || { done: 0, badges: 0 };
+    data.done = Math.min(8, data.done + 1);  // max 8 modules
+    if(data.done % 2 === 0){ data.badges++; } // award badge every 2 modules
+    localStorage.setItem("progress", JSON.stringify(data));
+    updateKPIs();
+  }
+
+  // Example: when a tile is clicked
+  document.querySelectorAll(".tile").forEach(tile => {
+    tile.addEventListener("click", markModuleDone);
+  });
+
+  // Auto-login if already logged in
+  if(localStorage.getItem('loggedIn')){
+    showSection('menuSection');
+  }
+</script>
+
+<style>
+  .anisha-container { display:flex; gap:20px; align-items:flex-start; }
+  .anisha-image img { width:250px; border-radius:8px; }
+  .anisha-content { flex:1; }
+  .anisha-content h2 { margin-top:0; color:#fff; }
+  .anisha-content p { text-align:justify; color:#fff; line-height:1.6; }
+</style>
+
+</body>
+</html>
+
+
+
+

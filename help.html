@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Emergency Help</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="brand">🚨 Emergency Help</div>
+      <div><a class="back" href="home.html">⬅ Home</a></div>
+    </div>
+
+    <section class="card">
+      <h2>Important Numbers (India)</h2>
+      <table style="width:100%;margin-top:12px;color:var(--text)">
+        <tr><th class="muted">Service</th><th class="muted">Number</th></tr>
+        <tr><td>Cyber Fraud Helpline</td><td><span id="helpline">1930</span> <button class="btn secondary" id="copyHelp">Copy</button></td></tr>
+        <tr><td>Police</td><td>100</td></tr>
+        <tr><td>Women Helpline</td><td>1091</td></tr>
+      </table>
+
+      <div style="margin-top:12px">
+        <p class="muted">If scammed: call your bank, freeze accounts, dial 1930, and report at cybercrime.gov.in</p>
+        <button class="btn" id="reportBtn">Open Report Page</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.getElementById('copyHelp').addEventListener('click', async ()=>{
+      const text = document.getElementById('helpline').textContent;
+      try{ await navigator.clipboard.writeText(text); toast('Helpline copied to clipboard'); setDone('emergency'); addBadge('Emergency Ready'); }
+      catch(e){ toast('Copy failed — select and copy manually'); }
+    });
+    document.getElementById('reportBtn').addEventListener('click', ()=>{ window.open('https://cybercrime.gov.in','_blank'); });
+  </script>
+</body>
+</html>

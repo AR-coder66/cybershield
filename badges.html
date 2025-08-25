@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Badges</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="brand">🏅 Badges & Progress</div>
+      <div><a class="back" href="home.html">⬅ Home</a></div>
+    </div>
+
+    <section class="card">
+      <h2>Your Badges</h2>
+      <div id="badgeWrap" class="badges" style="margin-top:12px"></div>
+      <div class="kpis" style="margin-top:12px">
+        <div class="kpi"><div class="small muted">Modules tried</div><div id="kpDone" style="font-weight:800;font-size:18px">0/8</div></div>
+        <div class="kpi"><div class="small muted">Badge count</div><div id="kpBadges" style="font-weight:800;font-size:18px">0</div></div>
+      </div>
+      <div style="margin-top:12px"><a class="btn" href="home.html">Back</a></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+ <script>
+  function render(){
+    let data = JSON.parse(localStorage.getItem("progress")) || { done: 0, badges: 0 };
+    document.getElementById('kpDone').textContent = data.done + '/8';
+    document.getElementById('kpBadges').textContent = data.badges;
+
+    // Show simple badge icons
+    const wrap = document.getElementById("badgeWrap");
+    wrap.innerHTML = "";
+    for(let i=0;i<data.badges;i++){
+      let span = document.createElement("span");
+      span.textContent = "🏅";
+      span.style.fontSize = "28px";
+      span.style.marginRight = "8px";
+      wrap.appendChild(span);
+    }
+  }
+  render();
+</script>
+
+</body>
+</html>  

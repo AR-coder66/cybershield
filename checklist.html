@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checklist Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Improved card and checklist styling */
+    .choices button {
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    ul.checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+    ul.checklist li {
+      margin: 6px 0;
+      display: flex;
+      align-items: center;
+    }
+    ul.checklist input[type="checkbox"] {
+      margin-right: 8px;
+      transform: scale(1.2);
+    }
+    #clResult h4 {
+      margin-bottom: 8px;
+      color: #fbfbfb;
+    }
+    .reset-btn {
+      margin-top: 10px;
+      background-color: #f0ad4e;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .reset-btn:hover {
+      background-color: #ec971f;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="brand">📋 Checklist</div>
+      <div><a class="back" href="home.html">⬅ Home</a></div>
+    </div>
+
+    <section class="card">
+      <h2>Cyber Safety Checklist</h2>
+      <p class="muted">Pick a profile to generate a checklist you can tick off.</p>
+
+      <div class="choices" style="margin-top:12px">
+        <button class="btn secondary" data-prof="Student">Student</button>
+        <button class="btn secondary" data-prof="Professional">Professional</button>
+        <button class="btn secondary" data-prof="Homemaker">Homemaker</button>
+        <button class="btn secondary" data-prof="Senior Citizen">Senior Citizen</button>
+      </div>
+
+      <div id="clResult" style="margin-top:14px"></div>
+      <div style="margin-top:12px">
+        <a class="btn" href="home.html">Done</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const profiles = {
+      Student:['Use strong unique passwords','Enable 2FA on email & socials','Beware gaming/freebie scams','Never share OTPs'],
+      Professional:['Use password manager','Lock laptop & use VPN','Verify invoices & links','Report suspicious emails'],
+      Homemaker:['Verify shopping links before paying','Do not share CVV/OTP on calls','Keep bank helpline saved (1930)','Use official apps only'],
+      'Senior Citizen':['Do not trust unknown bank calls','Never share OTP/PIN','Visit bank branch for help','Keep family contact ready']
+    };
+
+    const clResult = document.getElementById('clResult');
+
+    function renderChecklist(profile) {
+      const items = profiles[profile] || [];
+      clResult.innerHTML = `
+        <h4>${profile} Checklist</h4>
+        <ul class="checklist">` + items.map((it, idx)=>`<li>
+          <label><input type="checkbox" id="ci_${profile}_${idx}"> ${it}</label>
+        </li>`).join('') + `</ul>
+        <button class="reset-btn" id="resetChecklist">Reset Checklist</button>
+      `;
+
+      // Restore saved state from localStorage
+      items.forEach((it, idx) => {
+        const key = `check_${profile}_${idx}`;
+        const cb = document.getElementById(`ci_${profile}_${idx}`);
+        if(localStorage.getItem(key) === 'true') cb.checked = true;
+        cb.addEventListener('change', ()=> localStorage.setItem(key, cb.checked));
+      });
+
+      // Reset checklist button
+      document.getElementById('resetChecklist').addEventListener('click', ()=> {
+        items.forEach((it, idx)=>{
+          const cb = document.getElementById(`ci_${profile}_${idx}`);
+          cb.checked = false;
+          localStorage.removeItem(`check_${profile}_${idx}`);
+        });
+      });
+
+      setDone('checklist_'+profile); 
+      addBadge('Prepared: '+profile);
+    }
+
+    document.querySelectorAll('[data-prof]').forEach(b=>{
+      b.addEventListener('click', ()=> renderChecklist(b.dataset.prof));
+    });
+  </script>
+</body>
+</html>
+

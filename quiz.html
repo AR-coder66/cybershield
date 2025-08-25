@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Phish or Legit</title>
+  <link rel="stylesheet" href="style.css">
+<style>
+body { 
+  font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif; 
+  background: linear-gradient(180deg,#0b1022,#0e1220 20%); 
+  color: var(--text); 
+  margin:0; 
+  -webkit-font-smoothing:antialiased; 
+}
+
+.container { 
+  max-width:700px; 
+  margin:30px auto; 
+  background: var(--card); 
+  padding:20px; 
+  border-radius:14px; 
+  border:1px solid #222b57; 
+}
+
+h2 { 
+  margin-top:0; 
+}
+
+.btn { 
+  background: var(--accent); 
+  color: #081023; 
+  border:none; 
+  padding:8px 12px; 
+  border-radius:10px; 
+  cursor:pointer; 
+  font-weight:700; 
+}
+
+.btn:hover { 
+  opacity:0.85; 
+}
+
+.choices button { 
+  margin:5px; 
+  padding:8px 12px; 
+  border-radius:10px; 
+  border:1px solid #2b3566; 
+  background:#182356; 
+  color:var(--text); 
+  cursor:pointer; 
+}
+
+.choices button.correct { 
+  background:#11381f; 
+  border-color:#1f6b3a; 
+  color:var(--text); 
+}
+
+.choices button.wrong { 
+  background:#441b1b; 
+  border-color:#7a2d2d; 
+  color:var(--text); 
+}
+
+.muted { 
+  color: var(--muted); 
+  font-size:13px; 
+}
+
+.success { 
+  color: var(--good); 
+}
+
+.danger { 
+  color: var(--bad); 
+}
+
+.report { 
+  background:#101633; 
+  border:1px solid #283362; 
+  padding:10px 12px; 
+  margin:6px 0; 
+  border-radius:10px; 
+  color:var(--text); 
+}
+
+input, textarea { 
+  width:100%; 
+  padding:10px; 
+  margin:6px 0; 
+  border:1px solid #2b3566; 
+  border-radius:8px; 
+  background:#0f1634; 
+  color:var(--text); 
+}
+</style>
+
+</head>
+<body>
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div class="brand">🔍 Phish or Legit</div>
+      <div><a class="btn" href="home.html">⬅ Home</a></div>
+    </div>
+
+    <!-- Quiz -->
+    <section class="card">
+      <h2>Phish or Legit — Quiz</h2>
+      <div id="phishBox" style="margin-top:12px"></div>
+    </section>
+
+    <!-- Website Checker -->
+    <section class="card" style="margin-top:20px">
+      <h2>Website Checker</h2>
+      <input id="checkUrl" placeholder="Enter website URL (example: amazon.in)">
+      <button class="btn" onclick="checkSite()">Check</button>
+      <p id="checkResult" style="margin-top:10px"></p>
+    </section>
+
+    <!-- Report Suspicious Site -->
+    <section class="card" style="margin-top:20px">
+      <h2>Report Suspicious Site</h2>
+      <input id="reportUrl" placeholder="Enter suspicious website URL">
+      <textarea id="reportComment" placeholder="Add a comment (why suspicious?)"></textarea>
+      <button class="btn" onclick="reportSite()">Report</button>
+    </section>
+
+    <!-- Reports List -->
+    <section class="card" style="margin-top:20px">
+      <h2>Search Reports</h2>
+      <input id="searchUrl" placeholder="Search by URL" oninput="searchReports()">
+      <div id="reportList"></div>
+    </section>
+  </div>
+
+<script>
+  // ===== QUIZ =====
+  const phishPairs = [
+    {a:'paytm.com', b:'paytm-support.com', legit:'a'},
+    {a:'icicibank.com', b:'icici-login.net', legit:'a'},
+    {a:'amazon.in', b:'amz0n.in', legit:'a'},
+    {a:'sbi.co.in', b:'sbi-kcy-update.com', legit:'a'},
+    {a:'flipkart.com', b:'flipkart-login.help', legit:'a'},
+    {a:'google.com', b:'googIe.com', legit:'a'}, // notice I=capital i
+    {a:'hdfcbank.com', b:'hdfc-secure-login.net', legit:'a'}
+  ];
+  let phix=0, phiscore=0;
+  const phishBox=document.getElementById('phishBox');
+  function renderPhish(){
+    if(phix>=phishPairs.length){
+      phishBox.innerHTML = `<p>Score: <b>${phiscore}/${phishPairs.length}</b></p>
+        <div style="margin-top:12px"><button class="btn" id="phishRestart">Try again</button></div>`;
+      return;
+    }
+    const p=phishPairs[phix];
+    phishBox.innerHTML = `<p>Pick the <b>legit</b> domain:</p>
+      <div class="choices"><button data-ans="a">${p.a}</button><button data-ans="b">${p.b}</button></div>
+      <p id="phishExplain" class="muted" style="margin-top:10px"></p>`;
+  }
+  phishBox.addEventListener('click', e=>{
+    if(e.target.id==='phishRestart'){ phix=0; phiscore=0; renderPhish(); return; }
+    const btn=e.target.closest('[data-ans]'); if(!btn) return;
+    const p=phishPairs[phix]; const ok=btn.dataset.ans===p.legit;
+    const exp=document.getElementById('phishExplain');
+    if(ok){ phiscore++; btn.classList.add('correct'); exp.innerHTML='<span class="success">Correct</span> – Check for typos & extra words.'; }
+    else{ btn.classList.add('wrong'); exp.innerHTML='<span class="danger">Not safe</span> – Suspicious/typo domain.'; }
+    phix++; setTimeout(renderPhish,650);
+  });
+  renderPhish();
+
+  // ===== SITE CHECKER =====
+  function checkSite(){
+    const url=document.getElementById('checkUrl').value.trim();
+    const res=document.getElementById('checkResult');
+    if(!url){ res.textContent='⚠️ Enter a URL first'; return; }
+    if(url.includes('login') || url.includes('-') || url.includes('secure') || url.includes('update')){
+      res.innerHTML='⚠️ Looks suspicious! Be careful.';
+    } else {
+      res.innerHTML='✅ Looks okay (but always double-check).';
+    }
+  }
+
+  // ===== REPORT SYSTEM =====
+  function reportSite(){
+    const url=document.getElementById('reportUrl').value.trim();
+    const comment=document.getElementById('reportComment').value.trim();
+    if(!url) return alert('Enter a website URL');
+    const reports=JSON.parse(localStorage.getItem('reports')||'[]');
+    reports.push({url, comment, time:new Date().toLocaleString()});
+    localStorage.setItem('reports', JSON.stringify(reports));
+    document.getElementById('reportUrl').value='';
+    document.getElementById('reportComment').value='';
+    alert('Reported successfully!');
+  }
+
+  function searchReports(){
+    const search=document.getElementById('searchUrl').value.trim().toLowerCase();
+    const reports=JSON.parse(localStorage.getItem('reports')||'[]');
+    const list=document.getElementById('reportList');
+    const found=reports.filter(r=>r.url.toLowerCase().includes(search));
+    if(found.length===0){ list.innerHTML='<p>No reports found.</p>'; return; }
+    list.innerHTML=found.map(r=>`<div class="report"><b>${r.url}</b><br>${r.comment||''}<br><span class="muted">${r.time}</span></div>`).join('');
+  }
+</script>
+</body>
+</html>
+

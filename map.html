@@ -1,0 +1,474 @@
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #0d1117; /* dark background */
+    color: #e6edf3; /* light text */
+    margin: 0;
+  }
+
+  #mod-fraudMap {
+    background: #161b22; /* card background */
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 800px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #58a6ff; /* blue heading */
+  }
+
+  .back {
+    background: #238636; /* green button */
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .back:hover {
+    background: #2ea043;
+  }
+
+  .muted {
+    color: #8b949e;
+    font-size: 14px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: #c9d1d9;
+  }
+
+  select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #30363d;
+    background: #0d1117;
+    color: #e6edf3;
+    font-size: 14px;
+  }
+
+  #stateInfo {
+    background: #21262d;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+  }
+
+  #stateInfo h4 {
+    margin: 0 0 6px;
+    color: #58a6ff;
+  }
+
+  #stateInfo p {
+    margin: 4px 0;
+    font-size: 14px;
+  }
+
+  .grid.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 16px;
+  }
+</style>
+
+
+<section id="mod-fraudMap" class="module card"> 
+  <div style="display:flex;justify-content:space-between;align-items:center"> 
+    <h2>🗺️ Fraud Map (All States & UTs)</h2>
+    <button class="back" data-goto="home">Back</button>
+  </div>
+
+  <p class="muted" style="margin-top:8px">
+    Select a state/UT to view common scam types (demo data) and prevention tips.
+  </p>
+
+  <div class="grid two">
+    <div>
+      <label class="muted small">Select State / Union Territory</label>
+      <select id="stateSelect"></select>
+    </div>
+
+    <div id="stateInfo">
+      <p class="small muted">No state selected yet</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+<script>
+
+/* Full list of 28 states + 8 union territories (36) */
+
+/* Each entry has: scams (short list) and tips (short, practical) */
+
+/* NOTE: This is sample/demo content — replace with live data if needed. */
+
+const fraudByRegion = {
+
+  /* STATES (28) */
+
+  "Andhra Pradesh": {
+
+    scams: "Task-based WhatsApp scams, fake job/investment offers, UPI collect fraud.",
+
+    tips: "Avoid 'easy money' offers; verify employers; never approve unknown UPI collect requests."
+
+  },
+
+  "Arunachal Pradesh": {
+
+    scams: "Phone impersonation, SMS phishing, fake lottery messages.",
+
+    tips: "Do not share OTP/PIN; verify caller IDs via official numbers; ignore prize SMS asking for fees."
+
+  },
+
+  "Assam": {
+
+    scams: "SIM-swap & OTP fraud, fake loan/credit offers, phishing links.",
+
+    tips: "Keep SIM-secure (operator PIN), verify loan sources, enable 2FA on accounts."
+
+  },
+
+  "Bihar": {
+
+    scams: "Job scam portals, fake government scheme SMS, loan app frauds.",
+
+    tips: "Verify portals directly on official sites; avoid apps requesting excessive permissions."
+
+  },
+
+  "Chhattisgarh": {
+
+    scams: "Parcel/courier scams, false KYC requests, romance scams.",
+
+    tips: "Check courier tracking on official sites; never provide KYC on unknown links."
+
+  },
+
+  "Goa": {
+
+    scams: "Tourism-related booking frauds, fake hotel/booking sites.",
+
+    tips: "Book via reputed platforms; verify property/host before payment."
+
+  },
+
+  "Gujarat": {
+
+    scams: "Lottery/prize scams, UPI/social engineering fraud, investment frauds.",
+
+    tips: "Never pay an upfront fee to claim prizes; confirm investments through trusted advisors."
+
+  },
+
+  "Haryana": {
+
+    scams: "Mule-account recruitment, KYC misuse, fraudulent job offers.",
+
+    tips: "Don't open accounts for others; safeguard KYC docs; report suspicious recruiters."
+
+  },
+
+  "Himachal Pradesh": {
+
+    scams: "Tech support scams, fake travel/booking pages.",
+
+    tips: "Do not accept unsolicited tech support calls; use official channels for device help."
+
+  },
+
+  "Jharkhand": {
+
+    scams: "Loan app frauds, phishing SMS, investment lures.",
+
+    tips: "Check app store reviews & permissions; avoid quick loan apps asking for upfront charges."
+
+  },
+
+  "Karnataka": {
+
+    scams: "Digital arrest/social engineering scams, job/investment frauds, SIM swap.",
+
+    tips: "If threatened, verify using official helplines; never share OTP or bank details over calls."
+
+  },
+
+  "Kerala": {
+
+    scams: "Mule account recruitment, romance scams, fake job portals.",
+
+    tips: "Don't transfer money for relationships online; verify job offers and employers."
+
+  },
+
+  "Madhya Pradesh": {
+
+    scams: "Phishing emails, fake e-commerce listings, UPI collect fraud.",
+
+    tips: "Check seller reviews and payment methods; avoid sharing OTPs."
+
+  },
+
+  "Maharashtra": {
+
+    scams: "UPI collect scams, crypto/investment fraud, job scams.",
+
+    tips: "Research investment platforms; never accept unsolicited investment calls; enable transaction alerts."
+
+  },
+
+  "Manipur": {
+
+    scams: "SMS phishing, prize/lottery scams, social media account takeovers.",
+
+    tips: "Do not click suspicious links; enable strong passwords and 2FA."
+
+  },
+
+  "Meghalaya": {
+
+    scams: "Romance scams, fake classifieds, phishing links.",
+
+    tips: "Be cautious with strangers online; verify listings and profiles."
+
+  },
+
+  "Mizoram": {
+
+    scams: "SIM swap, fake job messages, phishing SMS.",
+
+    tips: "Use operator PIN for SIM; verify job offers with employers directly."
+
+  },
+
+  "Nagaland": {
+
+    scams: "Fake loan apps, phishing via messaging apps.",
+
+    tips: "Avoid installing APKs from untrusted sources; use official app stores."
+
+  },
+
+  "Odisha": {
+
+    scams: "Job/internship scams, investment/crypto lures, tech support fraud.",
+
+    tips: "Check employer credentials; treat hot investment tips skeptically."
+
+  },
+
+  "Punjab": {
+
+    scams: "Bhulekh/land-related fraud copycat sites, loan scams, phishing.",
+
+    tips: "Use official govt portals for land/records; verify before payments."
+
+  },
+
+  "Rajasthan": {
+
+    scams: "PAN/KYC update frauds, SIM swap, lottery scams.",
+
+    tips: "Confirm KYC requests with official services; never share identity docs on calls."
+
+  },
+
+  "Sikkim": {
+
+    scams: "Phishing links, fake travel/tour offers.",
+
+    tips: "Book travel with reputable providers; verify links before clicking."
+
+  },
+
+  "Tamil Nadu": {
+
+    scams: "OTP fraud via fake customer care, tech support scams, job frauds.",
+
+    tips: "Call official support numbers; do not install remote support apps unless verified."
+
+  },
+
+  "Telangana": {
+
+    scams: "Crypto investment scams, tech support & lottery scams.",
+
+    tips: "Treat high-return promises skeptically; verify platforms and licences."
+
+  },
+
+  "Tripura": {
+
+    scams: "SMS & WhatsApp phishing, fake prize messages.",
+
+    tips: "Ignore unsolicited prize messages; do not share personal details."
+
+  },
+
+  "Uttar Pradesh": {
+
+    scams: "Job / recruitment scams, loan apps, phishing emails/SMS.",
+
+    tips: "Verify recruiting companies; avoid upfront fee demands for jobs/loans."
+
+  },
+
+  "Uttarakhand": {
+
+    scams: "Tourism booking frauds, phishing, fake charities.",
+
+    tips: "Confirm charities via official registries; use secure booking channels."
+
+  },
+
+  "West Bengal": {
+
+    scams: "Job scams, fake shopping sites, social media phishing.",
+
+    tips: "Buy from trusted marketplaces; check seller profiles & reviews."
+
+  },
+
+
+
+  /* UNION TERRITORIES (8) */
+
+  "Andaman & Nicobar Islands": {
+
+    scams: "Travel booking scams, fake rental listings.",
+
+    tips: "Book through verified portals; confirm host/contact before payment."
+
+  },
+
+  "Chandigarh": {
+
+    scams: "SIM swap, phishing SMS, tech-support fraud.",
+
+    tips: "Secure SIM with PIN; verify support calls before giving access."
+
+  },
+
+  "Dadra and Nagar Haveli & Daman & Diu": {
+
+    scams: "Fake job notices, call-center impersonation scams.",
+
+    tips: "Verify employer credentials; do not share OTPs on calls."
+
+  },
+
+  "Delhi (NCT)": {
+
+    scams: "High incidence of job scams, fake KYC/SIM-swap, investment frauds.",
+
+    tips: "Use official verification channels; register complaints quickly if funds are lost."
+
+  },
+
+  "Jammu & Kashmir": {
+
+    scams: "Online marketplace fraud, phishing messages.",
+
+    tips: "Review seller ratings; avoid direct bank transfers to unknown sellers."
+
+  },
+
+  "Ladakh": {
+
+    scams: "Tourism-related scams, fake booking pages.",
+
+    tips: "Use reputable travel agencies and official booking sites."
+
+  },
+
+  "Lakshadweep": {
+
+    scams: "Travel & booking scams, fake offers.",
+
+    tips: "Confirm tour operators; avoid upfront payment to unknown parties."
+
+  },
+
+  "Puducherry": {
+
+    scams: "Fake rental/tour offers, phishing SMS.",
+
+    tips: "Verify listings and contact numbers; use secure payment methods."
+
+  }
+
+};
+
+
+
+/* populate select */
+
+const stateSelect = document.getElementById('stateSelect');
+
+Object.keys(fraudByRegion).forEach(name => {
+
+  const opt = document.createElement('option');
+
+  opt.value = name; opt.textContent = name;
+
+  stateSelect.appendChild(opt);
+
+});
+
+
+
+/* show info */
+
+const stateInfo = document.getElementById('stateInfo');
+
+stateSelect.addEventListener('change', () => {
+
+  const s = stateSelect.value;
+
+  if(!s){ stateInfo.innerHTML = ''; return; }
+
+  const d = fraudByRegion[s];
+
+  stateInfo.innerHTML = `
+
+    <h4 style="margin:0 0 6px">${s}</h4>
+
+    <p style="margin:4px 0"><strong>Common scams:</strong> ${d.scams}</p>
+
+    <p style="margin:4px 0"><strong>Tips to avoid:</strong> ${d.tips}</p>
+
+    <p class="muted" style="margin-top:8px">Tip: report local incidents to your bank and dial 1930 to report cyber fraud.</p>
+
+  `;
+
+  /* award progress (keeps your existing logic) */
+
+  if(typeof setDone === 'function') setDone('fraudMap_'+s);
+
+  if(typeof addBadge === 'function') addBadge('Trend Aware');
+
+});
+
+document.querySelector(".back").addEventListener("click", () => {
+    window.location.href = "home.html"; 
+    // or "/" if it's your root homepage
+  });
+
+</script>

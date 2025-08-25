@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CyberShield – Features</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- HOME/FEATURES SECTION -->
+  <section id="homeSection" class="card">
+    <h1>Stay Smart. Stay Safe.</h1>
+    <p class="muted">Interactive tools to recognise, prevent, and respond to cyber fraud — open a feature to begin.</p>
+
+    <div class="kpis">
+      <div class="kpi"><div class="small muted">Modules tried</div><div id="kpiModules" style="font-weight:800;font-size:18px">0/8</div></div>
+      <div class="kpi"><div class="small muted">Badges</div><div id="kpiBadges" style="font-weight:800;font-size:18px">0</div></div>
+      <div class="kpi"><div class="small muted">Level</div><div id="kpiLevel" style="font-weight:800;font-size:18px">Newbie</div></div>
+    </div>
+
+    <div style="height:18px"></div>
+
+    <div class="grid cols3">
+      <a class="card tile" href="welcome.html"><h3>🌸 Welcome Message</h3><p class="muted">Welcome to the cyber shield.</p></a>
+      <a class="card tile" href="scam.html"><h3>📞 Scam Simulator</h3><p class="muted">Practice common scams.</p></a>
+      <a class="card tile" href="password.html"><h3>🔑 Password Lab</h3><p class="muted">Test password strength.</p></a>
+      <a class="card tile" href="quiz.html"><h3>🔍 Phish or Legit</h3><p class="muted">Spot suspicious links.</p></a>
+      <a class="card tile" href="checklist.html"><h3>📋 Checklist Generator</h3><p class="muted">Custom safety checklist.</p></a>
+      <a class="card tile" href="map.html"><h3>🗺️ Fraud Map</h3><p class="muted">View trends by state.</p></a>
+      <a class="card tile" href="help.html"><h3>🚨 Emergency Help</h3><p class="muted">Important helplines.</p></a>
+      <a class="card tile" href="news.html"><h3>📰 News Alerts</h3><p class="muted">Scam alerts & articles.</p></a>
+      <a class="card tile" href="badges.html"><h3>🏅 Badges Earned</h3><p class="muted">See earned badges and status.</p></a>
+    </div>
+
+    <button class="btn back" onclick="goBack()" style="margin-top:12px;">Back to Menu</button>
+  </section>
+
+</div>
+
+<script>
+  // Example KPIs
+  function computeKPIs() {
+    return {done: 0, badges: 0};
+  }
+
+  // Update KPI display
+  const k = computeKPIs();
+  document.getElementById('kpiModules').textContent = k.done + '/8';
+  document.getElementById('kpiBadges').textContent = k.badges;
+  const lvl = k.done < 4 ? 'Newbie' : (k.done < 7 ? 'Defender' : 'Cyber Warrior');
+  document.getElementById('kpiLevel').textContent = lvl;
+
+  // Go back to main menu (can redirect to index or login page)
+  function goBack(){
+    window.location.href = "index.html"; // or menu.html if separate
+  }
+
+  // Track modules & badges in localStorage
+  function computeKPIs() {
+    let data = JSON.parse(localStorage.getItem("progress")) || { done: 0, badges: 0 };
+    return data;
+  }
+
+  function updateKPIs(){
+    const k = computeKPIs();
+    document.getElementById('kpiModules').textContent = k.done + '/8';
+    document.getElementById('kpiBadges').textContent = k.badges;
+
+    const lvl = k.done < 4 ? 'Newbie' : (k.done < 7 ? 'Defender' : 'Cyber Warrior');
+    document.getElementById('kpiLevel').textContent = lvl;
+  }
+
+  // Call this whenever a module is opened
+  function markModuleDone(){
+    let data = JSON.parse(localStorage.getItem("progress")) || { done: 0, badges: 0 };
+    data.done = Math.min(8, data.done + 1);  // max 8 modules
+    if(data.done % 2 === 0){ data.badges++; } // award badge every 2 modules
+    localStorage.setItem("progress", JSON.stringify(data));
+    updateKPIs();
+  }
+
+  // Example: when a tile is clicked
+  document.querySelectorAll(".tile").forEach(tile => {
+    tile.addEventListener("click", markModuleDone);
+  });
+
+  // Auto-login if already logged in
+  if(localStorage.getItem('loggedIn')){
+    showSection('menuSection');
+  }
+
+</script>
+</body>
+</html>
